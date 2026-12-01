@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syed Muhammad Khizar Hussain · Penetration Tester & AppSec Engineer</title>
+<meta name="description" content="Penetration Tester and Application Security Engineer with 5+ years of experience and 70+ security assessments across web, mobile, network, cloud and thick-client environments. OSCP+, CRTP, CEH.">
+<meta property="og:title" content="Syed Muhammad Khizar Hussain · Penetration Tester & AppSec Engineer">
+<meta property="og:description" content="5+ years · 70+ security assessments · OSCP/OSCP+ · CRTP · CEH · T-Mobile Hall of Fame">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%237c5cff'/><text x='50' y='66' font-size='46' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'>SK</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07070d; --bg2:#0d0d18; --card:rgba(255,255,255,.035); --border:rgba(255,255,255,.08);
+    --text:#e9e9f2; --muted:#9a9ab3; --dim:#6d6d86;
+    --a1:#7c5cff; --a2:#22d3ee; --a3:#f472b6;
+    --grad:linear-gradient(135deg,var(--a1),var(--a2));
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:"JetBrains Mono",monospace}
+
+  /* background glows */
+  .glow{position:fixed;border-radius:50%;filter:blur(120px);opacity:.35;z-index:-1;pointer-events:none}
+  .g1{width:600px;height:600px;background:var(--a1);top:-200px;left:-150px}
+  .g2{width:500px;height:500px;background:var(--a2);top:40%;right:-200px;opacity:.18}
+  .g3{width:500px;height:500px;background:var(--a3);bottom:-250px;left:20%;opacity:.12}
+  .grid-bg{position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at top,black 30%,transparent 75%)}
+
+  /* nav */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,7,13,.6);border-bottom:1px solid var(--border)}
+  .nav-in{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:16px 24px}
+  .logo{font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+  .links a:hover{color:var(--text)}
+  .menu-btn{display:none;background:none;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 10px;cursor:pointer}
+
+  section{max-width:1120px;margin:auto;padding:110px 24px 40px}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--a2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+  h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.03em;margin-bottom:40px}
+
+  /* hero */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:120px}
+  .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--card);padding:6px 14px;border-radius:999px;font-size:13px;color:var(--muted);width:fit-content;margin-bottom:28px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:pulse 2s infinite}
+  @keyframes pulse{50%{opacity:.4}}
+  h1{font-size:clamp(40px,7vw,78px);line-height:1.05;font-weight:800;letter-spacing:-.04em;margin-bottom:22px}
+  h1 .gt{background:linear-gradient(135deg,#fff 10%,var(--a1) 55%,var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .role{font-family:"JetBrains Mono",monospace;font-size:clamp(15px,2vw,19px);color:var(--a2);margin-bottom:22px;min-height:1.6em}
+  .cursor{display:inline-block;width:9px;background:var(--a2);margin-left:2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .lead{max-width:680px;color:var(--muted);font-size:18px;margin-bottom:36px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:600;font-size:15px;transition:.25s}
+  .btn-p{background:var(--grad);color:#fff;box-shadow:0 8px 30px -8px rgba(124,92,255,.6)}
+  .btn-p:hover{transform:translateY(-2px);box-shadow:0 14px 40px -8px rgba(124,92,255,.8)}
+  .btn-s{border:1px solid var(--border);background:var(--card)}
+  .btn-s:hover{border-color:rgba(255,255,255,.25)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:70px}
+  .stat{border:1px solid var(--border);background:var(--card);border-radius:16px;padding:22px}
+  .stat b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{color:var(--muted);font-size:14px}
+
+  /* cards */
+  .card{border:1px solid var(--border);background:var(--card);border-radius:18px;padding:28px;transition:.3s;position:relative;overflow:hidden}
+  .card:hover{border-color:rgba(124,92,255,.45);transform:translateY(-3px)}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--x,50%) var(--y,0%),rgba(124,92,255,.10),transparent 40%);opacity:0;transition:.3s;pointer-events:none}
+  .card:hover::before{opacity:1}
+
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+  .about p{color:var(--muted);font-size:17px;margin-bottom:16px}
+  .about p strong{color:var(--text);font-weight:600}
+  .focus li{list-style:none;display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);color:var(--muted);font-size:15px}
+  .focus li:last-child{border:none}
+  .focus li::before{content:"▹";color:var(--a2)}
+
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(34,211,238,.15));border:1px solid var(--border);margin-bottom:16px;font-size:20px}
+  .card h3{font-size:18px;font-weight:700;margin-bottom:10px;letter-spacing:-.01em}
+  .card p{color:var(--muted);font-size:14.5px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .tag{font-family:"JetBrains Mono",monospace;font-size:12px;padding:4px 10px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:#c9c9dc}
+
+  /* timeline */
+  .tl{position:relative;padding-left:32px}
+  .tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--a1),var(--a2),transparent)}
+  .job{position:relative;margin-bottom:22px}
+  .job::before{content:"";position:absolute;left:-31px;top:32px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--a1);box-shadow:0 0 14px var(--a1)}
+  .job-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+  .job-h h3{margin:0}
+  .date{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--a2)}
+  .org{color:var(--a1);font-weight:600;font-size:15px;margin-bottom:12px;filter:brightness(1.4)}
+  .job ul{padding-left:18px;color:var(--muted);font-size:14.5px}
+  .job li{margin-bottom:6px}
+  .job li::marker{color:var(--a2)}
+
+  .certs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .cert{text-align:left}
+  .cert .abbr{font-size:24px;font-weight:800;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .cert .name{font-size:14px;color:var(--text);margin:6px 0 4px;font-weight:500}
+  .cert .iss{font-size:13px;color:var(--dim)}
+  .cert.prep{border-style:dashed}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(244,114,182,.15);color:var(--a3);margin-top:8px;font-family:"JetBrains Mono",monospace}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .list li{list-style:none;padding:9px 0;border-bottom:1px solid var(--border);color:var(--muted);font-size:15px;display:flex;justify-content:space-between;gap:10px}
+  .list li:last-child{border:none}
+  .list li b{color:var(--text);font-weight:600}
+
+  .sectors{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .sector{padding:10px 16px;border-radius:12px;border:1px solid var(--border);background:var(--card);font-size:14px;color:#d4d4e6}
+
+  .hof{display:flex;align-items:center;gap:24px;background:linear-gradient(135deg,rgba(124,92,255,.14),rgba(34,211,238,.08));border-color:rgba(124,92,255,.35)}
+  .hof .trophy{font-size:46px}
+
+  .contact{text-align:center;padding-bottom:80px}
+  .contact h2{margin-bottom:16px}
+  .contact p{color:var(--muted);max-width:560px;margin:0 auto 32px;font-size:17px}
+  .contact .cta{justify-content:center}
+  footer{text-align:center;color:var(--dim);font-size:13px;padding:30px 24px 40px;border-top:1px solid var(--border)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .skills,.certs{grid-template-columns:repeat(2,1fr)}
+    .about,.two{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:640px){
+    .links{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;gap:0;background:rgba(7,7,13,.96);border-bottom:1px solid var(--border)}
+    .links.open{display:flex}
+    .links a{padding:14px 24px;border-top:1px solid var(--border)}
+    .menu-btn{display:block}
+    .skills,.certs{grid-template-columns:1fr}
+    .hof{flex-direction:column;text-align:center}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+
+<nav>
+  <div class="nav-in">
+    <a href="#top" class="logo">Syed <span>Khizar</span></a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#experience">Experience</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="badge"><span class="dot"></span> Open to new opportunities · Remote &amp; relocation</div>
+  <h1><span class="gt">Syed Muhammad<br>Khizar Hussain</span></h1>
+  <div class="role"><span id="typed"></span><span class="cursor">&nbsp;</span></div>
+  <p class="lead">I break things so attackers can't. A penetration tester and application security engineer with 5+ years of experience finding and exploiting critical vulnerabilities across web, mobile, network, cloud and thick-client environments.</p>
+  <div class="cta">
+    <a class="btn btn-p" href="#contact">Get in touch →</a>
+    <a class="btn btn-s" href="https://www.linkedin.com/in/syed-muhammad-khizar-hussain-035980272" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>5+</b><span>Years in offensive security</span></div>
+    <div class="stat"><b>70+</b><span>Security assessments delivered</span></div>
+    <div class="stat"><b>8</b><span>Industry certifications</span></div>
+    <div class="stat"><b>HoF</b><span>T-Mobile Hall of Fame</span></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="eyebrow reveal">// about</div>
+  <h2 class="reveal">Offense-minded, developer-friendly.</h2>
+  <div class="about">
+    <div class="reveal">
+      <p>I've delivered <strong>70+ national and international security assessments</strong> for banks, telecom operators, manufacturers, retailers and SaaS companies across the Middle East, USA, Europe and Australia.</p>
+      <p>My work spans the full attack surface: <strong>web and API, Android/iOS, internal and external networks, Microsoft 365 / Azure AD, and thick-client desktop applications</strong>, plus social engineering and OSINT.</p>
+      <p>I care just as much about the fix as the finding. I write <strong>clear, CVSS-scored reports</strong> with developer-ready remediation, run secure code reviews, and help teams embed SAST, DAST and IAST checkpoints into their SDLC so issues are caught before production.</p>
+      <p>I'm currently pursuing an <strong>M.S. in Cybersecurity</strong> and preparing for the <strong>CRTO</strong> exam.</p>
+    </div>
+    <div class="card reveal">
+      <h3>What I focus on</h3>
+      <ul class="focus">
+        <li>Web, API &amp; mobile application pentesting</li>
+        <li>Internal / external network &amp; Active Directory attacks</li>
+        <li>Cloud security: Microsoft 365, Azure AD, Dynamics</li>
+        <li>Thick-client reverse engineering</li>
+        <li>Secure code review &amp; secure SDLC / DevSecOps</li>
+        <li>Social engineering: phishing, pretexting, vishing</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="expertise">
+  <div class="eyebrow reveal">// expertise</div>
+  <h2 class="reveal">What I test, and how.</h2>
+  <div class="skills">
+    <div class="card reveal"><div class="ico">🌐</div><h3>Web &amp; API Security</h3><p>OWASP Top 10, broken access control, business logic flaws, auth bypass, JWT/OAuth 2.0 weaknesses, REST and GraphQL fuzzing.</p><div class="tags"><span class="tag">Burp Suite</span><span class="tag">OWASP ZAP</span><span class="tag">GraphQL</span></div></div>
+    <div class="card reveal"><div class="ico">📱</div><h3>Mobile (Android / iOS)</h3><p>Static and dynamic analysis, runtime instrumentation, insecure storage, certificate pinning bypass and API abuse.</p><div class="tags"><span class="tag">MobSF</span><span class="tag">Frida</span><span class="tag">jadx</span></div></div>
+    <div class="card reveal"><div class="ico">🛰️</div><h3>Network &amp; Red Team</h3><p>Internal and external network pentests against routers, switches and firewalls, Active Directory attack paths, and simulations of advanced threat actors.</p><div class="tags"><span class="tag">Nmap</span><span class="tag">Metasploit</span><span class="tag">Wireshark</span></div></div>
+    <div class="card reveal"><div class="ico">☁️</div><h3>Cloud (M365 / Azure AD)</h3><p>Assessments of Azure AD, SharePoint, OneDrive, Outlook and Microsoft Dynamics, uncovering privilege escalation and misconfigurations.</p><div class="tags"><span class="tag">AADInternals</span><span class="tag">GraphRunner</span></div></div>
+    <div class="card reveal"><div class="ico">🧩</div><h3>Thick-Client &amp; Reversing</h3><p>Reverse engineering of DLLs, binaries and configuration files to find hard-coded credentials and insecure logic in desktop apps.</p><div class="tags"><span class="tag">Binary analysis</span><span class="tag">Reverse engineering</span></div></div>
+    <div class="card reveal"><div class="ico">🛡️</div><h3>AppSec &amp; DevSecOps</h3><p>Secure code review, SAST/DAST/IAST in client SDLCs, OWASP ASVS requirements, NIST and ISO/IEC 27001-aligned baselines.</p><div class="tags"><span class="tag">SAST</span><span class="tag">DAST</span><span class="tag">IAST</span><span class="tag">ASVS</span></div></div>
+    <div class="card reveal"><div class="ico">🎣</div><h3>Social Engineering &amp; OSINT</h3><p>Phishing, pretexting and vishing campaigns that test the human layer, backed by structured OSINT reconnaissance.</p><div class="tags"><span class="tag">Phishing</span><span class="tag">Vishing</span><span class="tag">OSINT</span></div></div>
+    <div class="card reveal"><div class="ico">📝</div><h3>Reporting &amp; Risk</h3><p>Executive and technical reports, CVSS scoring, risk ratings, step-by-step remediation and revalidation testing.</p><div class="tags"><span class="tag">CVSS</span><span class="tag">Revalidation</span></div></div>
+    <div class="card reveal"><div class="ico">🤖</div><h3>AI-Augmented Workflows</h3><p>Agentic AI workflows that speed up analysis, documentation and automation. Every result is validated and owned end to end.</p><div class="tags"><span class="tag">Claude</span><span class="tag">Copilot</span><span class="tag">Agents</span></div></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="eyebrow reveal">// experience</div>
+  <h2 class="reveal">Where I've worked.</h2>
+  <div class="tl">
+    <div class="job card reveal">
+      <div class="job-h"><h3>Penetration Tester</h3><span class="date">Feb 2025 · Present</span></div>
+      <div class="org">Risk Associates</div>
+      <ul>
+        <li>End-to-end VAPT across web apps, Android/iOS, thick-client desktop applications and enterprise network infrastructure.</li>
+        <li>Cloud security assessments of Microsoft 365 (Azure AD, SharePoint, OneDrive, Outlook) and Microsoft Dynamics using AADInternals and GraphRunner, uncovering privilege escalation and misconfigurations.</li>
+        <li>Reverse engineering of DLLs and configuration files to expose hard-coded credentials and insecure logic.</li>
+        <li>Secure code reviews plus DAST/IAST on pre-release apps and APIs; SAST, DAST and IAST checkpoints built into client SDLCs.</li>
+        <li>Social engineering campaigns (phishing, pretexting, vishing) and CVSS-scored reports for technical and executive audiences.</li>
+      </ul>
+    </div>
+    <div class="job card reveal">
+      <div class="job-h"><h3>Penetration Tester</h3><span class="date">Aug 2023 · Feb 2025</span></div>
+      <div class="org">Apprise Cyber</div>
+      <ul>
+        <li>Led 40+ engagements across web, API and mobile apps, consistently finding critical broken access control, business logic and authentication bypass issues.</li>
+        <li>Designed and ran internal and external network pentests that simulated advanced threat actors.</li>
+        <li>Revalidation testing after remediation cycles; worked with dev and DevOps teams to embed security in the SDLC.</li>
+        <li>Wrote actionable, developer-focused reports that cut average client remediation time.</li>
+      </ul>
+    </div>
+    <div class="job card reveal">
+      <div class="job-h"><h3>Junior Penetration Tester</h3><span class="date">Jun 2022 · Aug 2023</span></div>
+      <div class="org">Apprise Cyber</div>
+      <ul>
+        <li>Tested web apps for OWASP Top 10 issues (SQLi, XSS, CSRF, privilege escalation) with Burp Suite and OWASP ZAP.</li>
+        <li>Assessed JWT and OAuth 2.0 implementations for insecure token handling and session fixation.</li>
+        <li>Fuzzed REST and GraphQL APIs for injection flaws and improper input validation.</li>
+      </ul>
+    </div>
+    <div class="job card reveal">
+      <div class="job-h"><h3>Independent Security Researcher</h3><span class="date">Feb 2022 · Jul 2025</span></div>
+      <div class="org">Bug Bounty</div>
+      <ul>
+        <li>Found and responsibly disclosed critical vulnerabilities, including broken access control, IDOR and information disclosure, across multiple programs.</li>
+        <li>Recognized in T-Mobile's Hall of Fame for a qualifying vulnerability.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:30px">
+    <h3>Industries I've secured</h3>
+    <p style="margin-bottom:14px">70+ engagements for organizations across the Middle East, USA, Europe and Australia.</p>
+    <div class="sectors">
+      <span class="sector">🏦 Tier-1 &amp; Islamic banking</span>
+      <span class="sector">📡 Telecom</span>
+      <span class="sector">🚗 Automotive</span>
+      <span class="sector">🧵 Textile &amp; manufacturing</span>
+      <span class="sector">🍔 Retail &amp; QSR</span>
+      <span class="sector">💻 IT services &amp; SaaS</span>
+      <span class="sector">✈️ Travel tech</span>
+      <span class="sector">🏛️ Public sector</span>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="eyebrow reveal">// certifications</div>
+  <h2 class="reveal">Certified to break in.</h2>
+  <div class="certs">
+    <div class="card cert reveal"><div class="abbr">OSCP / OSCP+</div><div class="name">OffSec Certified Professional</div><div class="iss">OffSec</div></div>
+    <div class="card cert reveal"><div class="abbr">CRTP</div><div class="name">Certified Red Team Professional</div><div class="iss">Altered Security</div></div>
+    <div class="card cert reveal"><div class="abbr">CRTA</div><div class="name">Certified Red Team Analyst</div><div class="iss">CyberWarFare Labs</div></div>
+    <div class="card cert reveal"><div class="abbr">CEH</div><div class="name">Certified Ethical Hacker</div><div class="iss">EC-Council</div></div>
+    <div class="card cert reveal"><div class="abbr">CNSP</div><div class="name">Certified Network Security Practitioner</div><div class="iss">The SecOps Group</div></div>
+    <div class="card cert reveal"><div class="abbr">CAP</div><div class="name">Certified AppSec Practitioner</div><div class="iss">The SecOps Group</div></div>
+    <div class="card cert reveal"><div class="abbr">ACP</div><div class="name">APISec Certified Practitioner</div><div class="iss">APISec University</div></div>
+    <div class="card cert prep reveal"><div class="abbr">CRTO</div><div class="name">Certified Red Team Operator</div><div class="iss">Zero Point Security</div><span class="pill">preparing for exam</span></div>
+  </div>
+
+  <div class="two" style="margin-top:30px">
+    <div class="card reveal">
+      <h3>Education</h3>
+      <ul class="list">
+        <li><b>M.S. Cybersecurity</b><span>In progress</span></li>
+        <li><b>B.S. Computer Science</b><span>Completed</span></li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3>Training</h3>
+      <ul class="list">
+        <li><b>Practical Ethical Hacking</b><span>TCM Security</span></li>
+        <li><b>Practical API Hacking</b><span>TCM Security</span></li>
+        <li><b>Practical Bug Bounty</b><span>TCM Security</span></li>
+        <li><b>OSINT Fundamentals</b><span>TCM Security</span></li>
+        <li><b>ISO/IEC 27001</b><span>Skill Front</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card hof reveal" style="margin-top:18px">
+    <div class="trophy">🏆</div>
+    <div>
+      <h3>T-Mobile Hall of Fame</h3>
+      <p>Recognized for responsibly disclosing a qualifying vulnerability through T-Mobile's bug bounty program.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="eyebrow reveal">// contact</div>
+  <h2 class="reveal">Let's secure something together.</h2>
+  <p class="reveal">Open to penetration testing, red team and application security roles, remote or with relocation. The quickest way to reach me is email or LinkedIn.</p>
+  <div class="cta reveal">
+    <a class="btn btn-p" href="mailto:infosyedkhizar@gmail.com">✉ infosyedkhizar@gmail.com</a>
+    <a class="btn btn-s" href="https://www.linkedin.com/in/syed-muhammad-khizar-hussain-035980272" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Syed Muhammad Khizar Hussain · Penetration Tester &amp; AppSec Engineer</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  // typing effect
+  const roles = ["Penetration Tester","Application Security Engineer","Red Team Operator","OSCP+ · CRTP · CEH","Bug Bounty Hunter"];
+  const el = document.getElementById('typed'); let r=0,i=0,del=false;
+  (function tick(){
+    const w = roles[r];
+    el.textContent = w.slice(0, i += del ? -1 : 1);
+    let t = del ? 40 : 85;
+    if(!del && i===w.length){del=true;t=1600}
+    else if(del && i===0){del=false;r=(r+1)%roles.length;t=300}
+    setTimeout(tick,t);
+  })();
+  // reveal on scroll
+  const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(n=>io.observe(n));
+  // card spotlight
+  document.querySelectorAll('.card').forEach(c=>c.addEventListener('mousemove',e=>{const b=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-b.left)+'px');c.style.setProperty('--y',(e.clientY-b.top)+'px')}));
+  // close mobile menu on link click
+  document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('open')));
+</script>
+</body>
+</html>
